@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Feliz Vida!</title>
+  <meta name="description" content="Celebre com fotos, música e muito amor — Feliz Aniversário!" />
+  <style>
+    :root{
+      --bg1:#ffecd2;
+      --bg2:#fc9f9f;
+      --card:#ffffffee;
+      --accent:#ff6b6b;
+      --glass: rgba(255,255,255,0.6);
+      --shadow: 0 8px 24px rgba(0,0,0,0.12);
+      --maxw:1100px;
+      --radius:14px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background: linear-gradient(135deg,var(--bg1),var(--bg2));
+      min-height:100vh;
+      color:#222;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:32px;
+    }
+
+    .container{
+      width:100%;
+      max-width:var(--maxw);
+      background: linear-gradient(180deg, rgba(255,255,255,0.85), rgba(255,255,255,0.72));
+      border-radius:20px;
+      box-shadow: var(--shadow);
+      overflow:hidden;
+      position:relative;
+    }
+
+    #confettiCanvas{
+      position:absolute;
+      inset:0;
+      pointer-events:none;
+      z-index:0;
+    }
+
+    header{
+      position:relative;
+      z-index:2;
+      display:flex;
+      gap:16px;
+      align-items:center;
+      padding:28px;
+    }
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:12px;
+    }
+    .logo{
+      width:72px;
+      height:72px;
+      border-radius:12px;
+      background:linear-gradient(135deg,#fff0,#fff);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-weight:700;
+      font-size:20px;
+      color:var(--accent);
+      box-shadow:0 6px 18px rgba(0,0,0,0.08), inset 0 -6px 18px rgba(255,255,255,0.3);
+    }
+    h1{margin:0;font-size:26px}
+    header p{margin:0;color:#555}
+
+    .hero{
+      display:flex;
+      gap:24px;
+      align-items:center;
+      padding:20px 28px 28px;
+      z-index:2;
+    }
+    .left{
+      flex:1;
+    }
+    .greeting{
+      background:var(--glass);
+      padding:18px;
+      border-radius:12px;
+      box-shadow:var(--shadow);
+    }
+    .greeting h2{margin:0 0 8px;font-size:22px}
+    .greeting p{margin:0 0 12px;color:#444}
+    .cta-row{display:flex; gap:12px; flex-wrap:wrap}
+
+    .btn{
+      border:0;
+      padding:10px 14px;
+      border-radius:10px;
+      cursor:pointer;
+      font-weight:600;
+      box-shadow:0 6px 18px rgba(0,0,0,0.08);
+    }
+    .btn-primary{background:var(--accent); color:white}
+    .btn-ghost{background:transparent; border:1px solid rgba(0,0,0,0.06)}
+
+    /* player */
+    .player{
+      display:flex;
+      gap:12px;
+      align-items:center;
+      margin-top:12px;
+    }
+    .play-btn{
+      width:44px;height:44px;border-radius:10px;display:grid;place-items:center;
+      background:white;border:0;box-shadow:0 6px 18px rgba(0,0,0,0.08);cursor:pointer;
+    }
+    .progress{
+      height:6px;background:rgba(0,0,0,0.08);border-radius:6px;flex:1;overflow:hidden;
+    }
+    .progress > i{display:block;height:100%;width:0%;background:linear-gradient(90deg,var(--accent),#ffb199)}
+
+    /* gallery */
+    .gallery{
+      display:grid;
+      grid-template-columns: repeat(auto-fit,minmax(140px,1fr));
+      gap:12px;
+      padding:18px 28px 32px;
+      z-index:2;
+    }
+    .photo{
+      position:relative;
+      border-radius:12px;
+      overflow:hidden;
+      cursor:pointer;
+      min-height:100px;
+      background:linear-gradient(180deg, #fff, #fff0);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+    }
+    .photo img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s}
+    .photo:hover img{transform:scale(1.06)}
+    .photo .cap{
+      position:absolute;left:8px;bottom:8px;padding:6px 8px;border-radius:8px;background:rgba(0,0,0,0.45);color:#fff;font-size:13px
+    }
+
+    /* modal */
+    .modal{
+      position:fixed;inset:0;background:rgba(0,0,0,0.6);display:none;align-items:center;justify-content:center;z-index:9999;
+    }
+    .modal.open{display:flex}
+    .modal .inner{
+      width:min(92vw,1000px);max-height:92vh;background:#fff;border-radius:12px;overflow:hidden;display:flex;flex-direction:column;
+    }
+    .modal img{width:100%;height:100%;object-fit:contain;background:#000}
+
+    /* footer message card */
+    .message{
+      padding:18px 28px 36px;
+      display:flex;
+      gap:16px;
+      align-items:center;
+      z-index:2;
+    }
+    .card{
+      background:var(--card);padding:16px;border-radius:12px;box-shadow:var(--shadow);flex:1;
+    }
+
+    /* responsive */
+    @media (max-width:700px){
+      header{padding:18px}
+      .hero{flex-direction:column; padding:12px 18px}
+      .greeting h2{font-size:20px}
+    }
+  </style>
+</head>
+<body>
+  <div class="container" role="main" aria-labelledby="pageTitle">
+    <canvas id="confettiCanvas"></canvas>
+
+    <header>
+      <div class="brand" aria-hidden="true">
+        <div class="logo">🎉</div>
+      </div>
+      <div>
+        <h1 id="pageTitle">Feliz Aniversário, Tássila!</h1>
+        <p>Uma página especialmente para celebrar o seu dia — fotos, música e boas vibrações.</p>
+      </div>
+    </header>
+
+    <section class="hero" aria-label="Apresentação">
+      <div class="left">
+        <div class="greeting" role="region" aria-labelledby="greetTitle">
+          <h2 id="greetTitle">Parabéns, amiga!</h2>
+          <p>Aqui vão algumas lembranças especiais:</p>
+
+          <div class="player" aria-label="Player de música">
+            <button class="play-btn" id="playBtn" aria-pressed="false" title="Tocar / Pausar">▶️</button>
+            <div class="progress" aria-hidden="true">
+              <i id="progressBar"></i>
+            </div>
+            <div style="min-width:110px;text-align:right;font-size:13px;color:#555">
+              <small id="timeLabel">00:00 / 00:00</small>
+            </div>
+          </div>
+
+          <div class="cta-row" style="margin-top:12px">
+            <button class="btn btn-ghost" id="toggleConfetti">Pausar Confetes</button>
+          </div>
+        </div>
+
+        <div style="height:12px"></div>
+        <div class="card" aria-label="Mensagem">
+          <strong>Minhas felicitações!</strong>
+          <p id="customMsg">Que seu dia seja iluminado por sorrisos sinceros e abraços apertado. Te amo muitão e sou grata pela nossa amizade!</p>
+        </div>
+      </div>
+
+      <aside style="width:320px;max-width:40%" aria-hidden="false">
+        <div style="border-radius:12px;overflow:hidden;box-shadow:var(--shadow);">
+          <img src="imagens/fotoDestaque.jpeg" alt="fotoDestaque" style="width:100%;height:100%;object-fit:cover;display:block;">
+        </div>
+      </aside>
+    </section>
+
+    <section class="gallery" aria-label="Galeria de fotos" id="gallery">
+      <div class="photo" data-index="0" title="Clique para ampliar">
+        <img src="imagens/foto5.jpeg" alt="Foto 1">
+        <div class="cap">Te pertubando na escola rsrs</div>
+      </div>
+      <div class="photo" data-index="1">
+        <img src="imagens/foto6.jpeg" alt="Foto 2">
+        <div class="cap">Algum dia na Orla</div>
+      </div>
+      <div class="photo" data-index="2">
+        <img src="imagens/foto2.jpeg" alt="Foto 3">
+        <div class="cap">Você veio a passeio</div>
+      </div>
+      <div class="photo" data-index="3">
+        <img src="imagens/foto4.jpeg" alt="Foto 4">
+        <div class="cap">Dia que fiquei plantada na orla te esperando rsrs</div>
+      </div>
+    </section>
+
+    <section class="message" aria-label="Final">
+      <div class="card">
+        <h3>Motivos pelos quais nossa amizade vai muito além da distância:</h3>
+        <p>1. Mesmo morando longe, você sempre encontra um jeito de estar perto com mensagens, ligações e palavras de carinho.</p>
+        <p>2. Posso contar meus segredos e desabafar, sabendo que você vai me ouvir, apoiar, brigar como ninguém.</p>
+        <p>3. A distância não diminui o cuidado e a forma linda que você demonstra amizade.</p>
+        <p>4. Quando preciso de apoio, está aqui, mesmo que seja em outra cidade, sempre pronta para me levantar.</p>
+        <p>5. Cada conversa, meme ou lembrança compartilhada traz felicidade e faz sentir que a distância não existe.</p>
+      </div>
+      <div style="width:0px;display:flex;flex-direction:column;gap: 8px;">
+        
+    
+      </div>
+    </section>
+  </div>
+
+  <div class="modal" id="modal" aria-hidden="true" role="dialog" aria-label="Visualizador de fotos">
+    <div class="inner">
+      <div style="padding:8px;display:flex;justify-content:flex-end">
+        <button class="btn btn-ghost" id="closeModal">Fechar ✕</button>
+      </div>
+      <div style="flex:1;display:flex;align-items:center;justify-content:center;background:#000">
+        <img id="modalImg" src="" alt="Foto ampliada">
+      </div>
+    </div>
+  </div>
+
+  <audio id="bgAudio" src="musica.mp3" preload="auto" loop></audio>
+
+  <script>
+    // ===== Confetti =====
+    const canvas = document.getElementById('confettiCanvas');
+    const ctx = canvas.getContext('2d');
+    let confettiActive = true;
+    let confettis = [];
+    function resizeCanvas(){ canvas.width = document.querySelector('.container').clientWidth; canvas.height = document.querySelector('.container').clientHeight; }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+    function rand(min,max){ return Math.random()*(max-min)+min }
+    function createConfetti(n=40){ confettis=[]; for(let i=0;i<n;i++){ confettis.push({x:rand(0,canvas.width),y:rand(-canvas.height,canvas.height),w:rand(6,12),h:rand(8,16),rot:rand(0,360),speed:rand(1,3),swing:rand(0.02,0.06),color:['#ff6b6b','#ffd166','#06d6a0','#6a4c93','#ff9f1c'][Math.floor(rand(0,5))]}); } }
+    createConfetti(60);
+    function draw(){
+      ctx.clearRect(0,0,canvas.width,canvas.height);
+      if(confettiActive){
+        for(let p of confettis){
+          p.y += p.speed; p.x += Math.sin(p.y * p.swing)*1.5; p.rot += p.speed;
+          if(p.y > canvas.height+20){ p.y=rand(-40,-10); p.x=rand(0,canvas.width); }
+          ctx.save(); ctx.translate(p.x,p.y); ctx.rotate(p.rot*Math.PI/180); ctx.fillStyle=p.color; ctx.fillRect(-p.w/2,-p.h/2,p.w,p.h); ctx.restore();
+        }
+      }
+      requestAnimationFrame(draw);
+    }
+    draw();
+    document.getElementById('toggleConfetti').addEventListener('click',()=>{
+      confettiActive=!confettiActive;
+      document.getElementById('toggleConfetti').textContent = confettiActive?'Pausar Confetes':'Ativar Confetes';
+    });
+
+    // ===== Galeria / Modal =====
+    const photos = Array.from(document.querySelectorAll('.gallery .photo img')).map(img=>img.src);
+    const modal = document.getElementById('modal');
+    const modalImg = document.getElementById('modalImg');
+    document.querySelectorAll('.gallery .photo').forEach(el=>{
+      el.addEventListener('click',()=>{
+        const idx = Number(el.dataset.index)||0;
+        modalImg.src = photos[idx]||el.querySelector('img').src;
+        modal.classList.add('open'); modal.setAttribute('aria-hidden','false');
+      });
+    });
+    document.getElementById('closeModal').addEventListener('click',()=>{
+      modal.classList.remove('open'); modal.setAttribute('aria-hidden','true');
+    });
+    modal.addEventListener('click',(e)=>{ if(e.target===modal){ modal.classList.remove('open'); modal.setAttribute('aria-hidden','true'); }});
+
+    // ===== Audio =====
+    const audio = document.getElementById('bgAudio');
+    const playBtn = document.getElementById('playBtn');
+    const progressBar = document.getElementById('progressBar');
+    const timeLabel = document.getElementById('timeLabel');
+
+    function formatTime(s){
+      if(isNaN(s)) return '00:00';
+      const mm = Math.floor(s/60).toString().padStart(2,'0');
+      const ss = Math.floor(s%60).toString().padStart(2,'0');
+      return mm + ':' + ss;
+    }
+
+    audio.addEventListener('timeupdate',()=>{
+      const pct = (audio.currentTime/audio.duration)*100||0;
+      progressBar.style.width = pct+'%';
+      timeLabel.textContent = formatTime(audio.currentTime) + ' / ' + formatTime(audio.duration);
+    });
+
+    playBtn.addEventListener('click',async()=>{
+      if(audio.paused){
+        try{ await audio.play(); playBtn.textContent='⏸️'; playBtn.setAttribute('aria-pressed','true'); } 
+        catch(e){ alert('O navegador pode bloquear reprodução automática. Aperte play novamente se necessário.'); }
+      } else { audio.pause(); playBtn.textContent='▶️'; playBtn.setAttribute('aria-pressed','false'); }
+    });
+
+    window.addEventListener('load',async()=>{
+      try{ await audio.play(); playBtn.textContent='⏸️'; playBtn.setAttribute('aria-pressed','true'); } catch(_){}
+    });
+
+  </script>
+</body>
+</html>
